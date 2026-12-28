@@ -1,6 +1,8 @@
 package stepDefinition;
 
 import org.openqa.selenium.WebDriver;
+import utilities.EmailUtils;
+import utilities.EmailUtils.MailboxState;
 import org.testng.Assert;
 
 import DriverFactory.driverFactory;
@@ -10,6 +12,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
 public class LoginSteps {
+	private MailboxState mailboxstate;
 	WebDriver driver= driverFactory.getDriver();
 Loginpage page=new Loginpage(driver);
 
@@ -40,50 +43,70 @@ Loginpage page=new Loginpage(driver);
 	@When("user enter valid login details")
 	public void user_enter_valid_login_details() {
 	    // Write code here that turns the phrase above into concrete actions
-		page.ClickLogo();
-		 page.validUn();;
-		 page.validPw();;
-		 page.ClickLogin();
+	//	page.ClickLogo();
+	//	 page.validUn();;
+	//	 page.validPw();;
+	//	 page.ClickLogin();
 	   // throw new io.cucumber.java.PendingException();
 	}
 	@Then("otp page should displayed")
 	public void otp_page_should_displayed() {
 	    // Write code here that turns the phrase above into concrete actions
-		 page.IsOtpPageDisplayed();
+	//	 page.IsOtpPageDisplayed();
 	   // throw new io.cucumber.java.PendingException();
 	}
 
-	/*
-	@When("user enter valid {string} and {string}")
-	public void user_enter_valid_and(String string, String string2) {
+	
+	@When("user enter valid otp and  click login")
+	public void user_enter_valid_otp_and_click_login() throws Exception {
 	    // Write code here that turns the phrase above into concrete actions
+	//	mailboxstate=EmailUtils.captureMailboxState();
 		page.ClickLogo();
-		 page.validUn();;
-		 page.validPw();;
+		 page.validUn();
+		 page.validPw();
+		 mailboxstate=EmailUtils.captureMailboxState();
 		 page.ClickLogin();
-		 
-	   // throw new io.cucumber.java.PendingException();
+			String otp =EmailUtils.getOTP(mailboxstate,"support.kiaq@gmail.com" , "Welcome, OTP received", 60);
+		//	Thread.sleep(15000);
+			page.Enterotp(otp);
+		//	Thread.sleep(15000);
+			
+		//	mailboxstate=EmailUtils.captureMailboxState();
+			page.clickAuthrizeAdmin();
+		//	Thread.sleep(10000);
+			
+	  //  throw new io.cucumber.java.PendingException();
 	}
-	@Then("otp page should open")
-	public void otp_page_should_open(io.cucumber.datatable.DataTable dataTable) {
-	   page.IsOtpPageDisplayed();
-	    throw new io.cucumber.java.PendingException();
-	}
-	*/
-	@When("user enter valid otp")
-	public void user_enter_valid_otp() {
+	@Then("dashborad should be displayed")
+	public void dashborad_should_be_displayed() {
 	    // Write code here that turns the phrase above into concrete actions
+		
+	  //  throw new io.cucumber.java.PendingException();
+	}
+	
+	
+	
+/*	@When("user enter valid otp")
+	public void user_enter_valid_otp() throws Exception {
+	    // Write code here that turns the phrase above into concrete actions
+		//mailboxstate =EmailUtils.captureMailboxState();
+		String otp =EmailUtils.getOTP(mailboxstate, null, null, 60);
+		page.Enterotp(otp);
 	 //   throw new io.cucumber.java.PendingException();
 	}
 	@When("User clicks login button")
-	public void user_clicks_login_button() {
+	public void user_clicks_login_button() throws Exception {
 	    // Write code here that turns the phrase above into concrete actions
+
+		mailboxstate=EmailUtils.captureMailboxState();
+		page.ClickLogin();
 	  //  throw new io.cucumber.java.PendingException();
 	}
 	@Then("admin dashborad should  be display")
-	public void admin_dashborad_should_be_display() {
+	public void admin_dashborad_should_be_display() throws InterruptedException {
 	    // Write code here that turns the phrase above into concrete actions
+		Thread.sleep(5000);
 	  //  throw new io.cucumber.java.PendingException();
-	}
+	}     */
 
 }

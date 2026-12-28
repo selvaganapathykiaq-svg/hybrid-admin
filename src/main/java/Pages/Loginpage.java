@@ -56,6 +56,12 @@ public class Loginpage {
 			utils.sendKeys(Password,"Admin@123");
 			
 		}
+		public void Enterotp(String otp) {
+			utils.sendKeys(otpfield, otp);
+		}
+		public void clickAuthrizeAdmin() {
+			utils.click(loginAdminButton);
+		}
 		
 	}
 

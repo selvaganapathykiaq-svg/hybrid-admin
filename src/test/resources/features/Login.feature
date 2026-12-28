@@ -17,7 +17,9 @@ Examples:
 Scenario:
 When user enter valid login details 
 Then  otp page should displayed
-
+Scenario:
+When user enter valid otp and  click login 
+Then  dashborad should be displayed 
 
 
 
