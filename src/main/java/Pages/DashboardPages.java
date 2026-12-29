@@ -30,14 +30,74 @@ public class DashboardPages {
 		 return utils.isDisplayed(platformtution);
 	 }
 	 
+	 private By grossplatformvalue =By.xpath("//h2[@data-testid=\"dashboard-stat-value-gross-platform-tuition\"]");
+	 public boolean verifygrossvalue() {
+		 return utils.isDisplayed(grossplatformvalue);
+	 }
 	 
+	 private By accrecitedinstitute = By.xpath("//p[contains(text(),'ACCREDITED')]");
+	 public boolean accrecitedinstitute() {
+		 return utils.isDisplayed(accrecitedinstitute);
+	 }
 	 
+	 private By accrecitedinstitutecount =By.xpath("//h2[@data-testid=\"dashboard-stat-value-accredited-institutes\"]");
+	 public boolean verifyaccrecitedinstitutecount() {
+		 return utils.isDisplayed(accrecitedinstitutecount);
+	 }
+	 private By institutedescription = By.xpath("//p[contains(text(),'institute description')]");
+	 public boolean verifyinstitutedescription() {
+		 return utils.isDisplayed(institutedescription);
+	 }
+	 private By pendingcoursecount =By.xpath("//h3[@data-testid=\"dashboard-queue-value-pending-courses\"]");
+	 public boolean verifypendingcoursecount() {
+		 return utils.isDisplayed(pendingcoursecount);
+	 }
+	 private By notification=By.xpath("//button[@data-testid=\"notification-bell-button\"]");
+	 public void clicknotification() {
+			utils.click(notification);
+		}
+	 private By notificationpage =By.xpath("//span[contains(text(),'Recent notifications')]");
+	 public boolean verifynotification() {
+		 return utils.isDisplayed(notificationpage);
+	 }
+	 private By moderationheader =By.xpath("//h2[contains(text(),'Moderation & Compliance Action Queues')]");
+	 public boolean verifymoderationheader() {
+		 return utils.isDisplayed(moderationheader);
+	 }
+	//h3[@data-testid="dashboard-queue-value-institute-approvals"]
 	 
-	 
-	 
-	 
-	 
-	 
+	 private By instituteapprovalcount =By.xpath("//h3[@data-testid=\"dashboard-queue-value-institute-approvals\"]");
+	 public boolean verifyinstituteapprovalcount() {
+		 return utils.isDisplayed(instituteapprovalcount);
+	 }
+	 private By registerlearncard =By.xpath("//p[contains(text(),'REGISTERED LEARNER')]");
+	 public boolean verifyregisterlearncard() {
+		 return utils.isDisplayed(registerlearncard);
+	 }
+	 private By registerlearncardcount =By.xpath("//h2[@data-testid=\"dashboard-stat-value-registered-learners\"]");
+	 public boolean verifyregisterlearncardcount() {
+		 return utils.isDisplayed(registerlearncardcount);
+	 }
+	 private By registerlearncarddescription =By.xpath("//p[contains(text(),'Across')]");
+	 public boolean verifyregisterlearncarddescription() {
+		 return utils.isDisplayed(registerlearncarddescription);
+	 }
+	 private By profile=By.xpath("//span[contains(text(),'SA')]");
+	 public void clickprofile() {
+			utils.click(profile);
+		}
+	 private By adminpage =By.xpath("//p[contains(text(),'Super Admin')]");
+	 public boolean verifyadminprofile() {
+		 return utils.isDisplayed(adminpage);
+	 }
+	 private By sidebar=By.xpath("/button[@data-testid=\"sidebar-toggle-button\"]");
+	 public void clicksidebar() {
+			utils.click(sidebar);
+		}
+	 private By sidebaropen =By.xpath("//button[@data-testid=\"sidebar-toggle-button\"and@aria-expanded=\"true\"]");
+	 public boolean verifysidebar() {
+		 return utils.isDisplayed(sidebaropen);
+	 }
 	 
 	 
 	 
